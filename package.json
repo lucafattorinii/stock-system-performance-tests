@@ -1,0 +1,33 @@
+{
+  "name": "stock-system-performance-tests",
+  "version": "1.0.0",
+  "description": "Performance Testing for Stock Purchase Backend - QA Engineering Portfolio",
+  "main": "scripts/index.js",
+  "scripts": {
+    "test:auth": "k6 run --out json=results/auth-load.json scripts/auth/login-load.js",
+    "test:products": "k6 run --out json=results/products-load.json scripts/products/products-load.js",
+    "test:suppliers": "k6 run --out json=results/suppliers-load.json scripts/suppliers/suppliers-load.js",
+    "test:orders": "k6 run --out json=results/orders-load.json scripts/purchase-orders/orders-load.js",
+    "test:all": "./run-all-tests.sh",
+    "test:light": "k6 run --vus 10 --duration 1m scripts/light-load.js",
+    "test:medium": "k6 run --vus 50 --duration 5m scripts/medium-load.js",
+    "test:heavy": "k6 run --vus 100 --duration 10m scripts/heavy-load.js",
+    "test:stress": "k6 run --vus 200 --duration 2m scripts/stress-test.js",
+    "report": "k6 report --results results/",
+    "clean": "rm -rf results/* reports/*"
+  },
+  "keywords": [
+    "performance-testing",
+    "load-testing",
+    "k6",
+    "qa-engineering",
+    "stock-system",
+    "api-testing"
+  ],
+  "author": "Luca Fattorini",
+  "license": "MIT",
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
